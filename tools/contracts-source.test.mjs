@@ -36,9 +36,9 @@ test("extracts contract AB073XT from AB073XT.html", async () => {
 
   assert.deepEqual(contract, {
     contract_number: "AB073XT",
-    contract_type: 34,
-    plan_name: "Particulares hasta 800kg",
-    cost: 33,
+    contract_type: 39,
+    plan_name: "Particulares mas de 800kg",
+    cost: 39,
     currency: "EUR",
     vehicle_type: "Sport/Wagon",
     vehicle_color: "BLANCO",

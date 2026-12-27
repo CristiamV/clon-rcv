@@ -42,6 +42,14 @@ REPLACEMENTS = [
     # RCV card label, drawn as a hex string: "POLIZA - 062505" with the source's
     # own mojibake on the O. Only the numeric tail changes.
     ("504F4CCD5A41202D20303632353035", "504F4CCD5A41202D2041423037335854"),
+    # AB073XT is a 39 EUR policy (plan 39). Product name and premium amounts
+    # follow the 39 EUR production example (contract 92870):
+    # " EUR.39,00 -- USD.41,73".
+    ("( Particulares hasta 800kg)", "( Particulares mas de 800kg)"),
+    (
+        "204555522E33332C30302097205553442E33362C3936",
+        "204555522E33392C30302097205553442E34312C3733",
+    ),
 ]
 
 writer = pypdf.PdfWriter(clone_from=SRC)
@@ -75,7 +83,16 @@ r = pypdf.PdfReader(OUT)
 leftovers = []
 for pi, page in enumerate(r.pages):
     t = page.extract_text() or ""
-    for needle in ("CRISTIAM", "VASQUEZ", "RAP86X", "9BD1351872050373", "L30286202"):
+    for needle in (
+        "CRISTIAM",
+        "VASQUEZ",
+        "RAP86X",
+        "9BD1351872050373",
+        "L30286202",
+        "Particulares hasta 800kg",
+        "EUR.33,00",
+        "USD.36,96",
+    ):
         if needle in t:
             leftovers.append((pi, needle))
 print("restos del original:", leftovers if leftovers else "ninguno")

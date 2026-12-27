@@ -1,2 +1,4 @@
 pypdf>=6
 qrcode
+pypdfium2
+zxing-cpp
