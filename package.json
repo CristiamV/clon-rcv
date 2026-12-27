@@ -1,0 +1,12 @@
+{
+  "name": "clon-rcv",
+  "private": true,
+  "scripts": {
+    "test": "node --test tools/*.test.mjs",
+    "migrate:contracts": "node tools/migrate-contracts.mjs",
+    "migrate:contracts:apply": "node tools/migrate-contracts.mjs --apply"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.7.0"
+  }
+}
