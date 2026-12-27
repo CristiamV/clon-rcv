@@ -43,6 +43,11 @@
   - Reference 92870 (production page + PDF) shows plan `39` `Particulares mas de 800kg`, `COSTO: € 39.00`, PDF `Producto: Particulares mas de 800kg`, `Monto a Pagar`/`Total a Pagar: EUR.39,00 -- USD.41,73`, coverage amounts unchanged (Daños a Personas EUR.2505, Daños a Cosas EUR.2000).
   - Apply to AB073XT fixture only: `AB073XT.html` plan option 39, cost 39.00; Firestore `contracts/AB073XT` re-seeded with `contract_type` 39, `plan_name` `Particulares mas de 800kg`, `cost` 39; `assets/pdf/contrato-AB073XT.pdf` shows the 39€ product and amounts. Vehicle, holder and validity data of AB073XT stay unchanged; do not copy 92870's personal data into the clone.
 
+- **S10 — AB073XT tomador / asegurado split**
+  - User instruction: `en el contrato AB073XT vamo a ajustar el tomador a CRISTIAM VASQUEZ (como en el otro contrado) y en el asegurado dejamos el mismo nombre pero cambiamos la cedula a 11.924.923`.
+  - `assets/pdf/contrato-AB073XT.pdf`: Tomador = `CRISTIAM VASQUEZ` with `CI-RIF: V21175861`; Asegurado = `EDGAR JESUS COVA MANEIRO` with `CI-RIF: V11924923`; RCV card name/CI follow the Asegurado (`EDGAR JESUS COVA MANEIRO` / `V11924923`); signature page left = Tomador (`CRISTIAM VASQUEZ`), right = Asegurado (`EDGAR JESUS COVA MANEIRO`). Certificate number is left unchanged (`V21175861`) because the instruction only changes the Asegurado's cédula.
+  - `AB073XT.html` download filename follows the Tomador like 62505: `AB073XT CRISTIAM Venezolana_Seguros.pdf`; Firestore `contracts/AB073XT` re-seeded; extraction tests updated.
+
 - **S9 — Benefits modal title on the Firestore contract page**
   - User instruction: `en el modal de ver caracteristicas falta el titulo ejemplo Particulares hasta 800kg $33`.
   - The «Ver Características» modal (`#contract-details h4`) shows `${plan_name} $${cost}` — `Particulares hasta 800kg $33` (62505) and `Particulares mas de 800kg $39` (AB073XT) — matching the production 92870 modal format. Rest of the modal markup is unchanged.
@@ -59,6 +64,7 @@
 - T4 — S7: AB073XT plan 39 in `AB073XT.html`, tests, `derive-policy-pdf.py`, PDF, Firestore re-seed. Route: inline. **Done** — commit `ef25a93`.
 - T5 — S8: retarget both PDFs' QRs to Firebase URLs, decode-verify, README update. Route: inline. **Done** — commit `ef25a93`.
 - T6 — S9: benefits modal title populated from contract plan on `contract.html`; tests updated. Route: inline. **Done** — commit `b169092`.
+- T7 — S10: AB073XT tomador/asegurado split in PDF, download name, tests, Firestore re-seed, deploy. Route: inline. **Done** — commit `66d4d51`.
 
 ## Log
 
@@ -82,3 +88,5 @@
   - Root cause: `contract.html` had the plan select empty at DOM ready (data loads async), so the legacy `plans[plan_id]` lookup in `argon.js` didn't set `#contract-details h4`. Production 92870 modal shows `Particulares mas de 800kg $39` (verified read-only via headless Chrome).
   - Fix: `contractView` adds `benefitsTitle = plan_name + " $" + cost`; `contract.html` sets `#contract-details h4` on load and clears it on error. RED test (`benefitsTitle` undefined) → GREEN, `npm test` 6/6 pass.
   - Live check after hosting deploy (headless Chrome click on `#contractBenefits`): AB073XT h4 `Particulares mas de 800kg $39`, 62505 h4 `Particulares hasta 800kg $33`. Commit `b169092`.
+- **L16** (user, verbatim): "en el contrato AB073XT vamo a ajustar el tomador a CRISTIAM VASQUEZ (como en el otro contrado) y en el asegurado dejamos el mismo nombre pero cambiamos la cedula a 11.924.923"
+- **L17** (implementation + evidence): RED/GREEN on download name (`AB073XT CRISTIAM Venezolana_Seguros.pdf`); `derive-policy-pdf.py` now uses coordinate-anchored replacements so Tomador and left signature stay `CRISTIAM VASQUEZ` / `V21175861`, while Asegurado row (`CI-RIF: V11924923`), RCV card name/CI and right signature become `EDGAR JESUS COVA MANEIRO` / `V11924923`; certificate left as `V21175861`. Regenerated PDF verified live: `Tomador: CRISTIAM VASQUEZ`, `Asegurado: EDGAR JESUS COVA MANEIRO`, `CI-RIF: V11924923`, page 4 `CRISTIAM VASQUEZ  EDGAR JESUS COVA MANEIRO`, QR decodes to `/contracts/ver/AB073XT`, plan 39 and `EUR.39,00 -- USD.41,73` preserved. Firestore re-seeded (`holder_name: CRISTIAM`); hosting deployed; `npm test` 6/6.
