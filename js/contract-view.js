@@ -20,6 +20,7 @@ export function contractView(contract) {
     contractType: String(contract.contract_type),
     planName: contract.plan_name,
     costLabel: `COSTO: € ${Number(contract.cost).toFixed(2)}`,
+    benefitsTitle: `${contract.plan_name} $${Number(contract.cost)}`,
     pdfPath: contract.pdf_path,
     pdfDownloadName: contract.pdf_download_name,
     inputs: {

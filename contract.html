@@ -2415,12 +2415,14 @@
       const select = document.getElementById("contract-type");
       const cost = document.getElementById("costt");
       const pdfLink = document.getElementById("contract-pdf-link");
+      const benefitsTitle = document.querySelector("#contract-details h4");
 
       function showError(message) {
         title.textContent = "Contrato no disponible";
         status.textContent = message;
         select.replaceChildren();
         cost.textContent = "COSTO: € --";
+        benefitsTitle.textContent = "";
         pdfLink.href = "#";
         pdfLink.removeAttribute("download");
         pdfLink.classList.add("disabled");
@@ -2434,6 +2436,7 @@
         option.textContent = view.planName;
         select.replaceChildren(option);
         cost.textContent = view.costLabel;
+        benefitsTitle.textContent = view.benefitsTitle;
         for (const [name, value] of Object.entries(view.inputs)) {
           const input = document.querySelector(`input[name="${name}"]`);
           if (input) {

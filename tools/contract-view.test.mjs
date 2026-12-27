@@ -21,6 +21,7 @@ test("builds the view for the 39 euro AB073XT contract from Firestore fields", a
     contractType: "39",
     planName: "Particulares mas de 800kg",
     costLabel: "COSTO: € 39.00",
+    benefitsTitle: "Particulares mas de 800kg $39",
     pdfPath: "assets/pdf/contrato-AB073XT.pdf",
     pdfDownloadName: "AB073XT EDGAR JESUS COVA MANEIRO Venezolana_Seguros.pdf",
     inputs: {
@@ -47,6 +48,7 @@ test("builds the view for the 33 euro 62505 contract from Firestore fields", asy
   assert.equal(view.contractType, "34");
   assert.equal(view.planName, "Particulares hasta 800kg");
   assert.equal(view.costLabel, "COSTO: € 33.00");
+  assert.equal(view.benefitsTitle, "Particulares hasta 800kg $33");
   assert.equal(view.pdfPath, "assets/pdf/contrato-62505.pdf");
   assert.equal(view.inputs.vehicle_number, "RAP86X");
 });
