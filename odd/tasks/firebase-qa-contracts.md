@@ -43,6 +43,10 @@
   - Reference 92870 (production page + PDF) shows plan `39` `Particulares mas de 800kg`, `COSTO: € 39.00`, PDF `Producto: Particulares mas de 800kg`, `Monto a Pagar`/`Total a Pagar: EUR.39,00 -- USD.41,73`, coverage amounts unchanged (Daños a Personas EUR.2505, Daños a Cosas EUR.2000).
   - Apply to AB073XT fixture only: `AB073XT.html` plan option 39, cost 39.00; Firestore `contracts/AB073XT` re-seeded with `contract_type` 39, `plan_name` `Particulares mas de 800kg`, `cost` 39; `assets/pdf/contrato-AB073XT.pdf` shows the 39€ product and amounts. Vehicle, holder and validity data of AB073XT stay unchanged; do not copy 92870's personal data into the clone.
 
+- **S9 — Benefits modal title on the Firestore contract page**
+  - User instruction: `en el modal de ver caracteristicas falta el titulo ejemplo Particulares hasta 800kg $33`.
+  - The «Ver Características» modal (`#contract-details h4`) shows `${plan_name} $${cost}` — `Particulares hasta 800kg $33` (62505) and `Particulares mas de 800kg $39` (AB073XT) — matching the production 92870 modal format. Rest of the modal markup is unchanged.
+
 - **S8 — QR codes point to the Firebase contract URLs**
   - Both PDFs' verification QR codes target `https://canal-lavenezolanadeseguros.web.app/contracts/ver/62505` and `https://canal-lavenezolanadeseguros.web.app/contracts/ver/AB073XT` respectively, verified by decoding the rendered PDF page.
   - README documents the dynamic route, Firestore read rule, AB073XT 39€ policy and new QR targets.
@@ -54,6 +58,7 @@
 - T3 — S6: `js/contract-view.js` + `contract.html` + tests + Hosting rewrite + scoped `get` rule; deploy; verify live route. Route: inline. **Done** — commit `945e6ea`.
 - T4 — S7: AB073XT plan 39 in `AB073XT.html`, tests, `derive-policy-pdf.py`, PDF, Firestore re-seed. Route: inline. **Done** — commit `ef25a93`.
 - T5 — S8: retarget both PDFs' QRs to Firebase URLs, decode-verify, README update. Route: inline. **Done** — commit `ef25a93`.
+- T6 — S9: benefits modal title populated from contract plan on `contract.html`; tests updated. Route: inline. **Done** — commit `b169092`.
 
 ## Log
 
@@ -73,3 +78,7 @@
 - **L12** (PDF/QR evidence): `tools/derive-policy-pdf.py` added product name + EUR/USD amount replacements from the 92870 example; regenerated `contrato-AB073XT.pdf` (23 replacements, `restos del original: ninguno`, text shows `Producto: Particulares mas de 800kg`, `EUR.39,00 -- USD.41,73`; no `EUR.33,00`/`USD.36,96` left). Retargeted QRs: 62505 → `https://canal-lavenezolanadeseguros.web.app/contracts/ver/62505` (version 7, both QRs decode), AB073XT → `.../contracts/ver/AB073XT` (version 8, both QRs decode at 300 dpi). Decoded from the live hosted PDFs: both return their single expected URL.
 - **L13** (live render evidence): re-ran `migrate-contracts.mjs --apply` (upserted 2). Headless Chrome on `/contracts/ver/AB073XT`: title `Contrato #AB073XT`, plan `39 Particulares mas de 800kg`, `COSTO: € 39.00`, vehicle inputs and PDF download match S2/S7; `/contracts/ver/62505`: plan `34 Particulares hasta 800kg`, `COSTO: € 33.00`; `/contracts/ver/UNKNOWN` shows `Contrato no disponible` + disabled download. Firestore Web API with API key: get `AB073XT` 200, list `contracts` 403. Live `/AB073XT.html` shows option 39 and `COSTO: € 39.00`.
 - **L14** (deploy evidence): `firebase deploy --only hosting,firestore:rules` → rules compiled/released, hosting release complete; `/contracts/ver/62505`, `/contracts/ver/AB073XT`, `/contracts/ver/UNKNOWN`, `/contract.html?id=AB073XT`, `/js/contract-view.js` and both PDFs return 200.
+- **L15** (user, verbatim): "en el modal de ver caracteristicas falta el titulo ejemplo Particulares hasta 800kg $33"
+  - Root cause: `contract.html` had the plan select empty at DOM ready (data loads async), so the legacy `plans[plan_id]` lookup in `argon.js` didn't set `#contract-details h4`. Production 92870 modal shows `Particulares mas de 800kg $39` (verified read-only via headless Chrome).
+  - Fix: `contractView` adds `benefitsTitle = plan_name + " $" + cost`; `contract.html` sets `#contract-details h4` on load and clears it on error. RED test (`benefitsTitle` undefined) → GREEN, `npm test` 6/6 pass.
+  - Live check after hosting deploy (headless Chrome click on `#contractBenefits`): AB073XT h4 `Particulares mas de 800kg $39`, 62505 h4 `Particulares hasta 800kg $33`. Commit `b169092`.
