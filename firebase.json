@@ -12,6 +12,12 @@
       "odd/**",
       "firestore.rules",
       "firestore.indexes.json"
+    ],
+    "rewrites": [
+      {
+        "source": "/contracts/ver/**",
+        "destination": "/contract.html"
+      }
     ]
   },
   "firestore": {

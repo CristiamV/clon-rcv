@@ -1,8 +1,11 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // QA environment: no client reads or writes yet. Seeding uses the Admin SDK,
-    // which bypasses these rules. Open scoped reads only when a page consumes Firestore.
+    // QA contract page reads a single document by id from /contracts/ver/{id}.
+    // No list access and no client writes. Seeding uses the Admin SDK.
+    match /contracts/{contractId} {
+      allow get: if true;
+    }
     match /{document=**} {
       allow read, write: if false;
     }

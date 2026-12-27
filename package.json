@@ -1,6 +1,7 @@
 {
   "name": "clon-rcv",
   "private": true,
+  "type": "module",
   "scripts": {
     "test": "node --test tools/*.test.mjs",
     "migrate:contracts": "node tools/migrate-contracts.mjs",
