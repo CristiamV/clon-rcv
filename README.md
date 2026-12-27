@@ -5,7 +5,7 @@ Copia de pantallas del portal de La Venezolana de Seguros, con páginas estátic
 - `index.html` — detalle del contrato **#62505** (póliza de automóvil individual, FIAT IDEA, placa RAP86X, plan 34, 33 €).
 - `contract.html` — página de contrato que renderiza `contracts/{id}` desde Firestore; se sirve en `/contracts/ver/{id}` (y también como `contract.html?id={id}`).
 - `login.html` — pantalla de ingreso.
-- `AB073XT.html` — contrato de prueba **#AB073XT** (rústico Toyota Prado 2000, plan 39 «Particulares mas de 800kg», 39 €, tomando como referencia la póliza de 39 € de producción `contracts/ver/92870`). El serial de motor repite el de carrocería (`9FH11VJ95Y9002113`), que es el VIN — no es un número de motor real. Su PDF (`assets/pdf/contrato-AB073XT.pdf`) se deriva de `contrato-62505.pdf` con `tools/derive-policy-pdf.py` y sus QR apuntan a `/contracts/ver/AB073XT` en Firebase.
+- `AB073XT.html` — contrato de prueba **#AB073XT** (rústico Toyota Prado 2000, plan 39 «Particulares mas de 800kg», 39 €, tomando como referencia la póliza de 39 € de producción `contracts/ver/92870`). Tomador **CRISTIAM VASQUEZ** (CI-RIF `V21175861`), asegurado **EDGAR JESUS COVA MANEIRO** (CI-RIF `V11924923`). El serial de motor repite el de carrocería (`9FH11VJ95Y9002113`), que es el VIN — no es un número de motor real. Su PDF (`assets/pdf/contrato-AB073XT.pdf`) se deriva de `contrato-62505.pdf` con `tools/derive-policy-pdf.py` y sus QR apuntan a `/contracts/ver/AB073XT` en Firebase.
 
 Se usa para pruebas y se publica en GitHub Pages y en Firebase Hosting (ambiente de QA, ver más abajo). Todos los assets (CSS, JS, tipografías de iconos e imágenes) se copiaron localmente, así que el clon **no depende del servidor de producción** para renderizar.
 
@@ -41,7 +41,9 @@ El clon se publica también en el ambiente de QA de Firebase:
 | ID | Origen | Plan | PDF | Titular |
 | --- | --- | --- | --- | --- |
 | `62505` | `index.html` | 34 — Particulares hasta 800kg (33 €) | `assets/pdf/contrato-62505.pdf` | CRISTIAM |
-| `AB073XT` | `AB073XT.html` | 39 — Particulares mas de 800kg (39 €) | `assets/pdf/contrato-AB073XT.pdf` | EDGAR JESUS COVA MANEIRO |
+| `AB073XT` | `AB073XT.html` | 39 — Particulares mas de 800kg (39 €) | `assets/pdf/contrato-AB073XT.pdf` | CRISTIAM |
+
+En `AB073XT`, el tomador es `CRISTIAM VASQUEZ` (`V21175861`) y el asegurado `EDGAR JESUS COVA MANEIRO` (`V11924923`); el nombre de descarga del PDF sigue al tomador (`AB073XT CRISTIAM Venezolana_Seguros.pdf`).
 
 Campos de cada documento: `contract_number`, `contract_type` (34 o 39), `plan_name`, `cost` (33 o 39), `currency` (`EUR`), `vehicle_type`, `vehicle_color`, `vehicle_seats`, `vehicle_bodywork_serial`, `vehicle_class`, `vehicle_motor_serial`, `vehicle_plate`, `vehicle_brand`, `vehicle_model`, `vehicle_year`, `holder_name`, `pdf_path`, `pdf_download_name`, `environment` (`qa`), `source_page` y `migrated_at`.
 

@@ -50,9 +50,9 @@ test("extracts contract AB073XT from AB073XT.html", async () => {
     vehicle_brand: "TOYOTA",
     vehicle_model: "PRADO",
     vehicle_year: 2000,
-    holder_name: "EDGAR JESUS COVA MANEIRO",
+    holder_name: "CRISTIAM",
     pdf_path: "assets/pdf/contrato-AB073XT.pdf",
-    pdf_download_name: "AB073XT EDGAR JESUS COVA MANEIRO Venezolana_Seguros.pdf",
+    pdf_download_name: "AB073XT CRISTIAM Venezolana_Seguros.pdf",
     environment: "qa",
     source_page: "AB073XT.html",
   });

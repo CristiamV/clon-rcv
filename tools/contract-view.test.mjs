@@ -23,7 +23,7 @@ test("builds the view for the 39 euro AB073XT contract from Firestore fields", a
     costLabel: "COSTO: € 39.00",
     benefitsTitle: "Particulares mas de 800kg $39",
     pdfPath: "assets/pdf/contrato-AB073XT.pdf",
-    pdfDownloadName: "AB073XT EDGAR JESUS COVA MANEIRO Venezolana_Seguros.pdf",
+    pdfDownloadName: "AB073XT CRISTIAM Venezolana_Seguros.pdf",
     inputs: {
       vehicle_type: "Sport/Wagon",
       vehicle_color: "BLANCO",

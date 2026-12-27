@@ -20,10 +20,34 @@ OUT = Path(sys.argv[2])
 NAME_OLD = "CRISTIAM VASQUEZ"
 NAME_NEW = "EDGAR JESUS COVA MANEIRO"
 
-# literal-string replacements; the leading space some runs carry is preserved
+# literal-string replacements; the leading space some runs carry is preserved.
+# Coordinates are part of the match so the Tomador (CRISTIAM VASQUEZ / V21175861)
+# and the left signature stay untouched while the Asegurado, RCV card and right
+# signature change.
 REPLACEMENTS = [
-    (f"( {NAME_OLD})", f"( {NAME_NEW})"),          # table rows (regular face)
-    (f"({NAME_OLD})", f"({NAME_NEW})"),            # RCV card + signature page (bold)
+    # Page 1 - Asegurado (header row, y=639.688)
+    (
+        "BT\n68.211 639.688 Td\n/F1 6.0 Tf\n[( CRISTIAM VASQUEZ)] TJ",
+        f"BT\n68.211 639.688 Td\n/F1 6.0 Tf\n[( {NAME_NEW})] TJ",
+    ),
+    (
+        "BT\n454.174 639.688 Td\n/F1 6.0 Tf\n[( V21175861)] TJ",
+        "BT\n454.174 639.688 Td\n/F1 6.0 Tf\n[( V11924923)] TJ",
+    ),
+    # Page 1 - RCV card (name and CI follow the Asegurado)
+    (
+        "BT\n175.317 148.021 Td\n/F2 6.0 Tf\n[(CRISTIAM VASQUEZ)] TJ",
+        f"BT\n175.317 148.021 Td\n/F2 6.0 Tf\n[({NAME_NEW})] TJ",
+    ),
+    (
+        "BT\n189.807 133.195 Td\n/F2 6.0 Tf\n[(V21175861)] TJ",
+        "BT\n189.807 133.195 Td\n/F2 6.0 Tf\n[(V11924923)] TJ",
+    ),
+    # Page 4 - right signature (Asegurado); left signature is Tomador and stays CRISTIAM
+    (
+        "BT 384.227 205.115 Td /F1 9.8 Tf  [(CRISTIAM VASQUEZ)] TJ ET",
+        f"BT 384.227 205.115 Td /F1 9.8 Tf  [({NAME_NEW})] TJ ET",
+    ),
     ("( RAP86X)", "( AB073XT)"),
     ("(RAP86X)", "(AB073XT)"),
     ("( FIAT)", "( TOYOTA)"),
@@ -84,8 +108,6 @@ leftovers = []
 for pi, page in enumerate(r.pages):
     t = page.extract_text() or ""
     for needle in (
-        "CRISTIAM",
-        "VASQUEZ",
         "RAP86X",
         "9BD1351872050373",
         "L30286202",
