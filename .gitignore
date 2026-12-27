@@ -7,3 +7,7 @@ desktop.ini
 
 # local Engram project scope, machine-specific
 .engram/
+
+# tooling / Firebase CLI cache
+node_modules/
+.firebase/
